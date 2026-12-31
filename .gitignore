@@ -11,8 +11,7 @@ npm-debug.log*
 .env
 .env.*
 
-# Local screenshots & exported tab backups
-store-assets/screenshot-*.png
+# Exported tab backups
 *tabs-backup-*.json
 
 # OS & editor files
