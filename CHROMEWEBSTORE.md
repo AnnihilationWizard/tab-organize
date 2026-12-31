@@ -46,7 +46,7 @@
 • storage：僅於本機儲存使用者的整理偏好設定與最近一次操作的復原快照。
 
 問題回報與支援
-如有使用問題或建議，請聯繫：[待填入：你的支援信箱或公開問題回報網址]
+如有使用問題或建議，請至 GitHub Issues 回報：https://github.com/AnnihilationWizard/tab-organize/issues
 
 版本 1.2.2 — 支援 Chrome 與 Edge 雙瀏覽器通用介面與側邊欄分頁整理流程。
 ```
@@ -130,23 +130,23 @@
 - [x] I do not use or transfer user data to determine creditworthiness or for lending purposes
 
 ### 隱私權政策網址（Privacy Policy URL）
-- **目前狀態**：`[待填入：公開可存取之隱私權政策網址]`
+- **GitHub Pages 公開網址**：`https://annihilationwizard.github.io/tab-organize/privacy.html`
 - 已在專案準備好中英雙語版本：
-  - Markdown 版：[PRIVACY.md](PRIVACY.md)（可直接貼到 GitHub 公開儲存庫、GitHub Gist、Notion 公開頁或 Google Sites）
-  - 靜態網頁版：[docs/privacy.html](docs/privacy.html)（推送至 GitHub 公開 repo 後於 Settings → Pages 選擇 `/docs` 即可取得永久公開網址，例如 `https://<你的帳號>.github.io/<repo>/privacy.html`）
-- **上線前請記得先將檔案中的 `[待填入：聯絡信箱]` 替換為你的實際聯絡信箱，並確認該網址在無痕視窗中可正常開啟（非 404、免登入）。**
+  - 靜態網頁版：[docs/privacy.html](docs/privacy.html)（於 GitHub repo 的 **Settings → Pages** 選擇 `main` 分支 `/docs` 目錄啟用後即生效）
+  - Markdown 版：[PRIVACY.md](PRIVACY.md)（備用版本）
+- **送審前請確認已在 GitHub 啟用 Pages，並以無痕視窗開啟上述網址確認可正常載入（非 404、免登入）。**
 
 ---
 
-## 五、發行與開發者資訊（送審前請填入）
+## 五、發行與開發者資訊
 
 - **Visibility（可見性）**：`Public`（公開）
 - **Regions（發行地區）**：`All regions`（所有地區）
 - **Pricing（定價）**：`Free`（免費）
-- **Publisher Name（發行者名稱）**：`[待填入]`
-- **Contact Email（公開聯絡信箱）**：`[待填入]`
-- **Support URL（支援網址，可填 GitHub Issues 或信箱）**：`[待填入]`
-- **Homepage URL（選填）**：`[待填入]`
+- **Publisher Name（發行者名稱）**：`AnnihilationWizard`
+- **Contact Email（Chrome 商店公開聯絡信箱）**：僅於 Chrome Web Store 開發者後台填寫（建議使用開發者專用信箱，不寫入公開儲存庫）
+- **Support URL（支援網址）**：`https://github.com/AnnihilationWizard/tab-organize/issues`
+- **Homepage URL（專案首頁）**：`https://github.com/AnnihilationWizard/tab-organize`
 
 ---
 

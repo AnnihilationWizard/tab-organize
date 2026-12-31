@@ -25,7 +25,7 @@
 
 ### 6. 聯絡方式
 若您對本隱私權政策有任何疑問，請透過以下方式聯繫：
-- 聯絡信箱：`[待填入：你的聯絡信箱]`
+- 問題回報與聯絡：https://github.com/AnnihilationWizard/tab-organize/issues
 
 ---
 
@@ -49,5 +49,5 @@ All stored settings and undo snapshots remain strictly on your device. You can d
 If our data practices ever change in future versions, we will update this privacy policy and revise the "Last Updated" date above.
 
 ### 6. Contact
-For privacy-related questions, please contact:
-- Email: `[TODO: your contact email]`
+For privacy-related questions, please contact us via:
+- GitHub Issues: https://github.com/AnnihilationWizard/tab-organize/issues
