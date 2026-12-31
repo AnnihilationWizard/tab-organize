@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分頁整理助手</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <img class="brand-icon" src="icons/icon-48.png" alt="" width="24" height="24">
+          <div>
+            <h1 class="brand-title">分頁整理助手</h1>
+            <p class="brand-subtitle">去重 → 網站分組更名 → 筆畫排序與靠底</p>
+          </div>
+        </div>
+        <button id="refreshBtn" class="btn btn-secondary btn-sm" type="button" title="重新掃描目前開啟的分頁">
+          重新掃描
+        </button>
+      </div>
+
+      <div class="stats-grid" aria-label="整理摘要">
+        <div class="stat-card">
+          <span class="stat-label">掃描分頁</span>
+          <strong id="statTotalTabs" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card stat-card-warn">
+          <span class="stat-label">待關重複</span>
+          <strong id="statDuplicates" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card stat-card-accent">
+          <span class="stat-label">群組動作</span>
+          <strong id="statGroups" class="stat-value">0</strong>
+        </div>
+      </div>
+
+      <div id="staleBanner" class="banner banner-info" hidden>
+        <span>偵測到分頁或群組狀態已變動。</span>
+        <button id="staleRefreshBtn" class="btn-link" type="button">更新預覽</button>
+      </div>
+
+      <div id="statusBanner" class="banner" role="status" aria-live="polite" hidden></div>
+    </header>
+
+    <main class="content">
+      <details id="settingsPanel" class="card settings-card">
+        <summary class="settings-summary">
+          <span class="settings-title">整理規則設定</span>
+          <span id="settingsSummaryText" class="settings-pills"></span>
+        </summary>
+        <div class="settings-body">
+          <label class="field">
+            <span class="field-label">整理範圍</span>
+            <select id="optScope" class="select">
+              <option value="currentWindow">僅目前視窗</option>
+              <option value="allWindows">所有一般視窗（逐視窗建群組）</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">重複網址比對</span>
+            <select id="optDedupMode" class="select">
+              <option value="standard">標準（忽略 #錨點 與尾端 /，保留參數）</option>
+              <option value="strict">嚴格（網址完全相同才算重複）</option>
+              <option value="loose">寬鬆（額外忽略 utm 等追蹤參數）</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">網站分類粒度</span>
+            <select id="optGranularity" class="select">
+              <option value="rootDomain">主網域（例如 github.com 含子網域）</option>
+              <option value="hostname">精細網域（保留子網域，僅去 www.）</option>
+            </select>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">新建群組最少頁數</span>
+              <select id="optMinGroupSize" class="select">
+                <option value="1">1 頁以上</option>
+                <option value="2">2 頁以上（推薦）</option>
+                <option value="3">3 頁以上</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">既有群組處理</span>
+              <select id="optExistingGroupPolicy" class="select">
+                <option value="regroupAll">全面依網站重整（拆開混雜舊群組）</option>
+                <option value="ungroupedOnly">保留混雜舊群組（僅整理未分組與同站群組）</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle">
+              <input id="optDedupEnabled" type="checkbox">
+              <span>啟用「步驟 1：去除重複分頁」</span>
+            </label>
+            <label class="toggle">
+              <input id="optGroupEnabled" type="checkbox">
+              <span>啟用「步驟 2：依網站分組與更名」</span>
+            </label>
+            <label class="toggle">
+              <input id="optRenameExistingGroups" type="checkbox">
+              <span>舊群組一併調整為本插件網站名稱</span>
+            </label>
+            <label class="toggle">
+              <input id="optSortByStroke" type="checkbox">
+              <span>整理後依筆畫順序排列群組與分頁</span>
+            </label>
+            <label class="toggle">
+              <input id="optMoveUngroupedToEnd" type="checkbox">
+              <span>未分組分頁移至最後一個群組下方（不交錯）</span>
+            </label>
+            <label class="toggle">
+              <input id="optCollapseInactive" type="checkbox">
+              <span>整理後自動收合「非使用中」群組</span>
+            </label>
+            <label class="toggle">
+              <input id="optSkipSystemTabs" type="checkbox">
+              <span>略過系統分頁（chrome://、edge://、擴充功能頁等）</span>
+            </label>
+          </div>
+
+          <div class="settings-footer">
+            <button id="resetOptionsBtn" class="btn btn-ghost btn-sm" type="button">重設為預設值</button>
+          </div>
+        </div>
+      </details>
+
+      <section class="card section-card" aria-labelledby="dupSectionTitle">
+        <div class="section-header">
+          <div class="section-heading">
+            <h2 id="dupSectionTitle" class="section-title">1. 去除重複分頁</h2>
+            <span id="dupCountBadge" class="badge">0</span>
+          </div>
+          <div class="section-actions">
+            <button id="dupSelectAllBtn" class="btn-link" type="button">全選</button>
+            <button id="dupSelectNoneBtn" class="btn-link" type="button">全不選</button>
+          </div>
+        </div>
+        <div id="dupList" class="item-list"></div>
+      </section>
+
+      <section class="card section-card" aria-labelledby="groupSectionTitle">
+        <div class="section-header">
+          <div class="section-heading">
+            <h2 id="groupSectionTitle" class="section-title">2. 網站群組（新建／併入／更名）</h2>
+            <span id="groupCountBadge" class="badge">0</span>
+          </div>
+          <div class="section-actions">
+            <button id="groupSelectAllBtn" class="btn-link" type="button">全選</button>
+            <button id="groupSelectNoneBtn" class="btn-link" type="button">全不選</button>
+          </div>
+        </div>
+        <div id="groupFilterWrap" class="filter-wrap" hidden>
+          <input
+            id="groupFilterInput"
+            class="search-input"
+            type="search"
+            placeholder="篩選網站、舊群組名稱或分頁標題…"
+            aria-label="篩選網站、舊群組名稱或分頁標題"
+          >
+        </div>
+        <div id="groupList" class="item-list"></div>
+      </section>
+
+      <section id="ungroupSection" class="card section-card" aria-labelledby="ungroupSectionTitle" hidden>
+        <div class="section-header">
+          <div class="section-heading">
+            <h2 id="ungroupSectionTitle" class="section-title">移出混雜／單頁舊群組（改放底部）</h2>
+            <span id="ungroupCountBadge" class="badge badge-warn">0</span>
+          </div>
+          <div class="section-actions">
+            <button id="ungroupSelectAllBtn" class="btn-link" type="button">全選</button>
+            <button id="ungroupSelectNoneBtn" class="btn-link" type="button">全不選</button>
+          </div>
+        </div>
+        <div id="ungroupList" class="item-list"></div>
+      </section>
+
+      <section class="card section-card" aria-labelledby="layoutSectionTitle">
+        <div class="section-header">
+          <div class="section-heading">
+            <h2 id="layoutSectionTitle" class="section-title">3. 筆畫排序與版面調整</h2>
+            <span id="layoutStatusBadge" class="badge badge-muted">無需調整</span>
+          </div>
+        </div>
+        <div id="layoutList" class="layout-list"></div>
+      </section>
+
+      <details id="skippedPanel" class="card skipped-card">
+        <summary class="skipped-summary">
+          <span>略過與未變動摘要</span>
+          <span id="skippedTotalBadge" class="badge badge-muted">0</span>
+        </summary>
+        <div id="skippedBody" class="skipped-body"></div>
+      </details>
+    </main>
+
+    <footer class="bottom-bar">
+      <button id="executeBtn" class="btn btn-primary btn-block" type="button" disabled>
+        目前沒有可執行的項目
+      </button>
+      <div class="utility-row">
+        <button id="restoreClosedBtn" class="btn btn-secondary btn-sm" type="button" hidden>
+          復原關閉分頁
+        </button>
+        <button id="undoGroupBtn" class="btn btn-secondary btn-sm" type="button" hidden>
+          復原群組變更
+        </button>
+        <button id="exportJsonBtn" class="btn btn-ghost btn-sm" type="button" title="下載目前分頁與群組的 JSON 清單備份">
+          匯出清單 JSON
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

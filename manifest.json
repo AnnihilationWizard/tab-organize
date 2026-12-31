@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "分頁整理助手",
+  "version": "1.2.2",
+  "description": "在側邊欄預覽並整理分頁：去除重複、依網站自動分類並統一舊群組名稱、依筆畫排序並將未分組分頁置於最後群組下方。",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "sidePanel",
+    "storage"
+  ],
+  "action": {
+    "default_title": "開啟分頁整理助手",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隱私權政策 — 分頁整理助手 / Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f6cd7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --accent: #60a5fa;
+      }
+    }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft JhengHei UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+    h1 { margin-top: 0; font-size: 1.6rem; }
+    h2 { margin-top: 2rem; font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { margin-top: 1.25rem; font-size: 1.02rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    code {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    ul { padding-left: 1.25rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>隱私權政策 — 分頁整理助手</h1>
+    <p class="meta">最後更新日期 / Last Updated: 2026-12-31</p>
+
+    <h2>繁體中文</h2>
+    <h3>1. 資料收集與傳輸聲明</h3>
+    <p>「分頁整理助手」不會收集、追蹤、出售或上傳任何個人資料、瀏覽紀錄或網頁內容至任何外部伺服器。所有操作與運算皆完全在使用者本機瀏覽器中執行。</p>
+
+    <h3>2. 本機存取的資訊與用途</h3>
+    <ul>
+      <li><strong>開啟中分頁與群組資訊（<code>tabs</code>、<code>tabGroups</code> 權限）</strong>：僅於使用者開啟側邊欄或執行整理時在本機即時讀取分頁網址、標題、狀態與群組資訊，用於去除重複分頁、依網站建立／合併群組與筆畫排序。</li>
+      <li><strong>本機偏好設定與復原快照（<code>storage</code> 權限，僅使用 <code>chrome.storage.local</code>）</strong>：僅於本機保存整理規則偏好設定，以及最近一次執行前關閉之分頁網址與群組變更紀錄供復原使用。不使用 <code>chrome.storage.sync</code>，不進行雲端同步。</li>
+    </ul>
+
+    <h3>3. 第三方服務與資料分享</h3>
+    <p>本擴充功能不使用任何第三方分析工具、廣告追蹤、遠端腳本或外部 API，也不會與任何第三方分享資料。</p>
+
+    <h3>4. 資料保存與刪除</h3>
+    <p>所有設定與復原快照僅存於本機瀏覽器儲存空間中。使用者可隨時於介面重設／清除，或移除本擴充功能即可一併清除所有本機資料。</p>
+
+    <h3>5. 聯絡方式</h3>
+    <p>如有隱私權相關疑問，請聯繫：<code>[待填入：你的聯絡信箱]</code></p>
+
+    <h2>English — Privacy Policy</h2>
+    <h3>1. Data Collection and Transmission</h3>
+    <p><strong>分頁整理助手 (Tab Organizer)</strong> does not collect, track, sell, or transmit any personal data, browsing history, or webpage content to any external server. All processing happens strictly locally within your browser.</p>
+
+    <h3>2. Local Data Access and Usage</h3>
+    <ul>
+      <li><strong>Open tabs and tab groups (<code>tabs</code>, <code>tabGroups</code>)</strong>: Accessed strictly on-device when you open the side panel or run organization to detect duplicates, group tabs by website domain, and sort tabs and groups.</li>
+      <li><strong>Local preferences and undo snapshot (<code>storage</code> via <code>chrome.storage.local</code> only)</strong>: Stored strictly on your device to save preferences and the most recent undo snapshot. No data is synced via <code>chrome.storage.sync</code> or sent off-device.</li>
+    </ul>
+
+    <h3>3. Third-Party Services and Data Sharing</h3>
+    <p>This extension uses no third-party analytics, advertising trackers, remote code, or external servers, and shares no data with third parties.</p>
+
+    <h3>4. Data Retention and Deletion</h3>
+    <p>All locally stored settings and snapshots remain on your device and are removed when cleared in the extension or when the extension is uninstalled.</p>
+
+    <h3>5. Contact</h3>
+    <p>For privacy-related questions, please contact: <code>[TODO: your contact email]</code></p>
+  </main>
+</body>
+</html>

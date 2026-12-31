@@ -1,0 +1,23 @@
+# Build & packaged extension archives
+dist/
+*.zip
+
+# Dependencies & logs
+node_modules/
+npm-debug.log*
+*.log
+
+# Local secrets & environment files
+.env
+.env.*
+
+# Local screenshots & exported tab backups
+store-assets/screenshot-*.png
+*tabs-backup-*.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
