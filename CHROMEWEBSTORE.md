@@ -78,6 +78,7 @@
 | Chrome 商店圖示 [REQUIRED] | `128×128` PNG | Chrome Web Store | ✅ Ready | `icons/icon-128.png` |
 | Edge 商店 Logo [REQUIRED] | `300×300` PNG | Edge Add-ons | ✅ Ready | `store-assets/icon-300.png` |
 | 小宣傳圖磚 [RECOMMENDED] | `440×280` PNG | Chrome Web Store / Edge | ✅ Ready | `store-assets/promo-small-440x280.png` |
+| 大宣傳圖磚 [OPTIONAL] | `1400×560` PNG | Chrome Web Store / Edge | ✅ Ready | `store-assets/promo-large-1400x560.png` |
 | 實機截圖 1 [REQUIRED] | `1280×800` PNG | 雙商店共用 | ⬜ 待擷取 | `store-assets/screenshot-1.png` |
 | 實機截圖 2 [RECOMMENDED] | `1280×800` PNG | 雙商店共用 | ⬜ 待擷取 | `store-assets/screenshot-2.png` |
 

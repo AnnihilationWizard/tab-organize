@@ -67,6 +67,10 @@ test('store assets have exact PNG dimensions and packageExtension produces a cle
   assert.equal(promo.readUInt32BE(16), 440);
   assert.equal(promo.readUInt32BE(20), 280);
 
+  const largePromo = fs.readFileSync(path.join(ROOT, 'store-assets', 'promo-large-1400x560.png'));
+  assert.equal(largePromo.readUInt32BE(16), 1400);
+  assert.equal(largePromo.readUInt32BE(20), 560);
+
   const { outPath } = packageExtension();
   const zipBuf = fs.readFileSync(outPath);
   const entries = readZipEntries(zipBuf);
